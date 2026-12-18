@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quang Thong · Keys, vocals &amp; live music</title>
+  <meta name="description" content="Quang Thong is a keyboardist, singer and live performer from Vietnam, playing keys with Dynamites Band. Live shows, sessions and collaborations.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#081a29">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quang Thong · Keys, vocals & live music">
+  <meta property="og:description" content="Keyboardist, singer and live performer. Keys with Dynamites Band.">
+  <meta property="og:image" content="assets/portrait.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/portrait.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Quang Thong, back to top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Quang Thong</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#watch">Watch</a>
+      <a href="#shows">Shows</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+    <a class="btn btn-sm" href="#contact">Book me</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="spot" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow rv"><span class="dot"></span> Keyboardist · Singer · Live performer</p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="line rv">Quang</span>
+            <span class="line rv i">Thong<span class="amp">.</span></span>
+          </h1>
+          <p class="lead rv">I play keys and sing, and I love the moment a room starts moving with the band. Five years on stage, and still the best seat in the house.</p>
+          <div class="hero-cta rv">
+            <a class="btn" href="#contact">Let's make music</a>
+            <a class="btn btn-ghost" href="#watch"><span class="play" aria-hidden="true"></span> Watch me play</a>
+          </div>
+          <a class="next-show rv" id="nextShow" href="#shows" hidden></a>
+        </div>
+        <figure class="hero-photo rv">
+          <div class="arch">
+            <img src="assets/portrait.jpg" alt="Quang Thong in a black blazer, leaning on a keyboard" width="960" height="960" fetchpriority="high">
+          </div>
+          <figcaption><span>Keys</span><span>Dynamites Band</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="keys-wrap">
+        <p class="keys-hint" aria-hidden="true">Go on, play a note ↓</p>
+        <div class="keys" id="keys" role="group" aria-label="A small piano. Press a key to hear a note."></div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>Live shows</span><i>✦</i><span class="o">Keys</span><i>✦</i><span>Vocals</span><i>✦</i><span class="o">Dynamites Band</span><i>✦</i><span>Studio sessions</span><i>✦</i><span class="o">Collaborations</span><i>✦</i>
+        <span>Live shows</span><i>✦</i><span class="o">Keys</span><i>✦</i><span>Vocals</span><i>✦</i><span class="o">Dynamites Band</span><i>✦</i><span>Studio sessions</span><i>✦</i><span class="o">Collaborations</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <p class="kicker rv">About</p>
+      <div class="about-grid">
+        <h2 id="about-title" class="big rv">Music is better<br><em>played together.</em></h2>
+        <div class="about-text">
+          <p class="rv">I'm Quang Thong, a keyboardist and singer based in Vietnam. I play keys with <a href="https://quangthong3005-ai.github.io/Dynamite-band/" target="_blank" rel="noopener">Dynamites Band</a>, and I lead the music for an event company, so most of my nights are spent on a stage somewhere.</p>
+          <p class="rv">Behind the keys I'm also an audio engineer. I care about the small things that make a song feel right live: the sound of every patch, the space between parts, and a band that breathes together.</p>
+          <p class="rv">I also play with other bands and artists. Tell me about your show, recording or project and we'll find the sound that fits it.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div class="fact rv"><dt>Instrument</dt><dd>Keys <em>&amp;</em> vocals</dd></div>
+        <div class="fact rv"><dt>Band</dt><dd>Dynamites</dd></div>
+        <div class="fact rv"><dt>On stage</dt><dd><span class="num" data-count="5">5</span> years</dd></div>
+        <div class="fact rv"><dt>Behind the desk</dt><dd>Audio engineer</dd></div>
+      </dl>
+    </section>
+
+    <!-- WATCH -->
+    <section class="section watch" id="watch" aria-labelledby="watch-title">
+      <div class="sec-head">
+        <p class="kicker rv">Watch</p>
+        <h2 id="watch-title" class="big rv">Press play,<br><em>turn it up.</em></h2>
+      </div>
+      <div class="player rv" id="player">
+        <video id="video" preload="none" playsinline controls poster="assets/performance-poster.jpg">
+          <source src="assets/performance.mp4" type="video/mp4">
+        </video>
+        <button class="player-cover" id="playBtn" type="button" aria-label="Play the performance video">
+          <img src="assets/performance-poster.jpg" alt="" loading="lazy" width="1280" height="720">
+          <span class="big-play"><span></span></span>
+          <span class="player-meta"><b>Live session</b><small>Quang Thong · vocals</small></span>
+        </button>
+      </div>
+      <div class="yt-grid" id="ytGrid" hidden></div>
+    </section>
+
+    <!-- SHOWS -->
+    <section class="section shows" id="shows" aria-labelledby="shows-title">
+      <div class="sec-head">
+        <p class="kicker rv">Shows</p>
+        <h2 id="shows-title" class="big rv">Catch me<br><em>live.</em></h2>
+        <p class="live-note rv" id="liveNote"><i class="live-dot"></i> Straight from my calendar</p>
+      </div>
+      <ol class="show-list" id="showList" aria-live="polite">
+        <li class="show-empty">Loading dates…</li>
+      </ol>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="sec-head">
+        <p class="kicker rv">Gallery</p>
+        <h2 id="gallery-title" class="big rv">On stage<br><em>&amp; off.</em></h2>
+      </div>
+      <div class="gal">
+        <figure class="g g-wide rv"><img src="assets/stage.jpg" alt="A night show: the stage light shining over a crowd holding up phone lights" loading="lazy" width="2048" height="1365"><figcaption>Live on stage</figcaption></figure>
+        <figure class="g g-tall rv"><img src="assets/portrait.jpg" alt="Portrait of Quang Thong with his keyboard" loading="lazy" width="960" height="960"><figcaption>Portrait</figcaption></figure>
+        <figure class="g rv"><img src="assets/performance-poster.jpg" alt="Quang Thong singing in a recording studio" loading="lazy" width="1280" height="720"><figcaption>In the studio</figcaption></figure>
+        <figure class="g rv"><img src="assets/illustration.jpg" alt="An illustration of Quang Thong playing a keyboard on a blue background" loading="lazy" width="855" height="866"><figcaption>Illustration</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="spot spot-low" aria-hidden="true"></div>
+      <p class="kicker rv">Contact</p>
+      <h2 id="contact-title" class="huge rv">Let's make<br><em>music.</em></h2>
+      <p class="contact-lead rv">Shows, weddings, events, sessions or a collaboration: send me a message and I'll get back to you.</p>
+      <div class="contact-grid">
+        <form class="form rv" id="contactForm" novalidate>
+          <label><span>Your name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+          <label><span>Email or phone</span><input name="contact" required maxlength="120"></label>
+          <label class="full"><span>What's the gig?</span><textarea name="message" rows="4" required maxlength="2000" placeholder="Date, place, what kind of show…"></textarea></label>
+          <div class="send full">
+            <span class="send-label">Send it with</span>
+            <button class="btn" type="submit" data-via="email">Email</button>
+            <button class="btn btn-ghost" type="button" data-via="gmail">Gmail</button>
+            <button class="btn btn-ghost" type="button" data-via="zalo">Zalo</button>
+            <button class="btn btn-ghost" type="button" data-via="whatsapp">WhatsApp</button>
+          </div>
+          <p class="note full" id="formNote" role="status"></p>
+        </form>
+        <aside class="direct rv">
+          <p class="direct-label">Or reach me directly</p>
+          <a class="direct-row" id="mailLink" href="#"><span>Email</span><b id="mailText"></b></a>
+          <a class="direct-row" id="zaloLink" href="#" target="_blank" rel="noopener"><span>Zalo</span><b id="phoneText"></b></a>
+          <a class="direct-row" href="https://quangthong3005-ai.github.io/Dynamite-band/" target="_blank" rel="noopener"><span>Band</span><b>Dynamites Band ↗</b></a>
+          <div class="socials" id="socials" hidden></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span id="year">2026</span> Quang Thong</span>
+    <span class="foot-mid">Keys · Vocals · Live</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
