@@ -15,9 +15,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/portrait.jpg">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -39,48 +39,48 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="spot" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow rv"><span class="dot"></span> Keyboardist · Singer · Live performer</p>
-          <h1 id="hero-title" class="hero-title">
-            <span class="line rv">Quang</span>
-            <span class="line rv i">Thong</span>
-          </h1>
-          <p class="lead rv">I play keys and sing. Five years on stage, and I live for the moment a whole room starts moving with the band.</p>
-          <div class="hero-cta rv">
-            <a class="btn" href="#contact">Let's make music</a>
-            <a class="btn btn-ghost" href="#watch"><span class="play" aria-hidden="true"></span> Watch me play</a>
-          </div>
-          <a class="next-show rv" id="nextShow" href="#shows" hidden></a>
+      <p class="hero-meta rv"><span>Keyboardist / Singer / Live performer</span><span>Vietnam · 5 years on stage</span></p>
+      <div class="hero-copy">
+        <p class="lead rv">I play keys and sing. Five years on stage, and I live for the moment a whole room starts moving with the band.</p>
+        <div class="hero-cta rv">
+          <a class="btn" href="#contact">Book me</a>
+          <a class="btn btn-ghost" href="#watch"><span class="play" aria-hidden="true"></span> Watch me play</a>
         </div>
-        <figure class="hero-photo rv">
-          <div class="arch">
-            <img src="assets/portrait.jpg" alt="Quang Thong in a black blazer, leaning on a keyboard" width="960" height="960" fetchpriority="high">
-          </div>
-          <figcaption><span>Keys</span><span>Dynamites Band</span></figcaption>
-        </figure>
+        <a class="next-show rv" id="nextShow" href="#shows" hidden></a>
       </div>
-
-      <div class="keys-wrap">
-        <p class="keys-hint" aria-hidden="true">Go on, play a note ↓</p>
-        <div class="keys" id="keys" role="group" aria-label="A small piano. Press a key to hear a note."></div>
-      </div>
+      <figure class="hero-photo">
+        <img src="assets/portrait.jpg" alt="Quang Thong in a black blazer, leaning on a keyboard" width="960" height="960" fetchpriority="high">
+        <figcaption class="stamp" aria-hidden="true">Keys<br>&amp; Vox</figcaption>
+      </figure>
+      <h1 id="hero-title" class="hero-title">
+        <span class="line">Quang</span>
+        <span class="line l2">Thong</span>
+      </h1>
     </section>
+
+    <!-- PIANO -->
+    <div class="keys-wrap">
+      <p class="keys-hint" aria-hidden="true">Play<br>me <span>→</span></p>
+      <div class="keys" id="keys" role="group" aria-label="A small piano. Press a key to hear a note."></div>
+    </div>
 
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
-      <div class="track">
-        <span>Live shows</span><i>✦</i><span class="o">Keys</span><i>✦</i><span>Vocals</span><i>✦</i><span class="o">Dynamites Band</span><i>✦</i><span>Studio sessions</span><i>✦</i><span class="o">Collaborations</span><i>✦</i>
-        <span>Live shows</span><i>✦</i><span class="o">Keys</span><i>✦</i><span>Vocals</span><i>✦</i><span class="o">Dynamites Band</span><i>✦</i><span>Studio sessions</span><i>✦</i><span class="o">Collaborations</span><i>✦</i>
-      </div>
+      <div class="band b1"><div class="track">
+        <span>Live shows</span><i>✕</i><span>Keys</span><i>✕</i><span>Vocals</span><i>✕</i><span>Dynamites Band</span><i>✕</i><span>Studio sessions</span><i>✕</i><span>Collaborations</span><i>✕</i>
+        <span>Live shows</span><i>✕</i><span>Keys</span><i>✕</i><span>Vocals</span><i>✕</i><span>Dynamites Band</span><i>✕</i><span>Studio sessions</span><i>✕</i><span>Collaborations</span><i>✕</i>
+      </div></div>
+      <div class="band b2"><div class="track rev">
+        <span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i>
+        <span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i><span>Turn it up</span><i>✕</i>
+      </div></div>
     </div>
 
     <!-- ABOUT -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <p class="kicker rv">About</p>
       <div class="about-grid">
-        <h2 id="about-title" class="big rv">Music is better<br><em>played together.</em></h2>
+        <h2 id="about-title" class="big rv">Music is better <em>played together.</em></h2>
         <div class="about-text">
           <p class="rv">I'm Quang Thong, a keyboardist and singer based in Vietnam. I play keys with <a href="https://quangthong3005-ai.github.io/Dynamite-band/" target="_blank" rel="noopener">Dynamites Band</a>, and I lead the music for an event company, so most of my nights are spent on a stage somewhere.</p>
           <p class="rv">Behind the keys I'm also an audio engineer. I care about the small things that make a song feel right live: the sound of every patch, the space between parts, and a band that breathes together.</p>
@@ -142,7 +142,6 @@
 
     <!-- CONTACT -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="spot spot-low" aria-hidden="true"></div>
       <p class="kicker rv">Contact</p>
       <h2 id="contact-title" class="huge rv">Let's make<br><em>music.</em></h2>
       <p class="contact-lead rv">Shows, weddings, events, sessions or a collaboration: send me a message and I'll get back to you.</p>
@@ -174,10 +173,11 @@
   <footer class="foot">
     <span>© <span id="year">2026</span> Quang Thong</span>
     <span class="foot-mid">Keys · Vocals · Live</span>
+    <span class="foot-name" aria-hidden="true">Quang Thong</span>
     <a href="#top">Back to top ↑</a>
   </footer>
 
   <div class="grain" aria-hidden="true"></div>
-  <script src="app.js?v=4" type="module"></script>
+  <script src="app.js?v=5" type="module"></script>
 </body>
 </html>
