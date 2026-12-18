@@ -103,7 +103,7 @@ a { color: inherit; text-decoration: none; }
 .hero::after { /* red cut through the name */
   content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 14px; margin-left: -7px; background: var(--red); z-index: 5; pointer-events: none;
 }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.55) brightness(1.08); mix-blend-mode: multiply; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.55) brightness(1.08); mix-blend-mode: multiply; }
 .hero-photo::after { /* halftone dots */
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22;
   background: radial-gradient(circle, #000 32%, transparent 34%) 0 0 / 5px 5px;
