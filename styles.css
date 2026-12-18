@@ -272,7 +272,7 @@ body.paused .track { animation-play-state: paused; }
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .hero-inner { grid-template-columns: 1fr; padding-top: 6.5rem; }
-  .hero-photo { justify-self: start; width: min(78%, 360px); order: -1; }
+  .hero-photo { justify-self: start; width: min(78%, 360px); }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .fact:nth-child(2) { border-right: 0; margin-right: 0; }
@@ -283,7 +283,8 @@ body.paused .track { animation-play-state: paused; }
 }
 @media (max-width: 600px) {
   body { font-size: 1rem; }
-  .hero-photo { width: 62%; }
+  .hero-photo { width: 72%; }
+  .hero-inner { padding-top: 5.5rem; }
   .hero-title .i { padding-left: .3em; }
   .sec-head { grid-template-columns: 1fr; gap: 1.25rem; }
   .show-row { grid-template-columns: 4.5rem 1fr; gap: 1rem; }
