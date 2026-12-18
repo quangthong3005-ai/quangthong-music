@@ -161,7 +161,7 @@ const when = (s) => { const d = parse(s.date); const [h, m] = (s.start || '23:59
 
 async function loadShows() {
   const list = $('#showList'), note = $('#liveNote'), pill = $('#nextShow')
-  const now = new Date(), from = dkey(now), to = dkey(new Date(now.getFullYear(), now.getMonth() + 4, now.getDate()))
+  const now = new Date(), from = dkey(now), to = dkey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7)) // next 7 days only, like the band site
   const empty = (html) => { const li = el('li', 'show-empty'); li.innerHTML = html; list.replaceChildren(li) }
   try {
     const r = await fetch(`${FS}:runQuery?key=${CONFIG.firebase.apiKey}`, {
