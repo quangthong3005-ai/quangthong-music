@@ -13,6 +13,22 @@
   <meta property="og:description" content="Keyboardist, singer and live performer. Keys with Dynamites Band.">
   <meta property="og:image" content="assets/portrait.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <script>
+    // Start loading the show list before anything else, so the Shows section fills in fast. app.js picks this up.
+    (function () {
+      var n = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x }, k = function (d) { return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) }
+      var f = function (op, v) { return { fieldFilter: { field: { fieldPath: 'date' }, op: op, value: { stringValue: v } } } }
+      try {
+        window.__shows = fetch('https://firestore.googleapis.com/v1/projects/dynamite-d6601/databases/(default)/documents:runQuery?key=AIzaSyBl5PzpYJgXfVh4NGHiSq_DYXYd_9DVCKc', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'shows' }], where: { compositeFilter: { op: 'AND', filters: [
+            f('GREATER_THAN_OR_EQUAL', k(n)), f('LESS_THAN_OR_EQUAL', k(new Date(n.getFullYear(), n.getMonth(), n.getDate() + 7)))] } }, limit: 100 } })
+        }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json() })
+        window.__shows.catch(function () {})
+      } catch (e) {}
+    })()
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -178,6 +194,6 @@
   </footer>
 
   <div class="grain" aria-hidden="true"></div>
-  <script src="app.js?v=12" type="module"></script>
+  <script src="app.js?v=13" type="module"></script>
 </body>
 </html>

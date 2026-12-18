@@ -159,50 +159,60 @@ const KINDS = { band: 'Live band', collab: 'Collab', solo: 'Solo', session: 'Ses
 const safeLink = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : '' } catch { return '' } }
 const when = (s) => { const d = parse(s.date); const [h, m] = (s.start || '23:59').split(':').map(Number); d.setHours(h || 0, m || 0); return d }
 
-async function loadShows() {
-  const list = $('#showList'), note = $('#liveNote'), pill = $('#nextShow')
-  const now = new Date(), from = dkey(now), to = dkey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7)) // next 7 days only, like the band site
+const SHOW_CACHE = 'qt-shows-v1'
+function renderShows(rows) {
+  const list = $('#showList'), pill = $('#nextShow')
+  const now = new Date(), today = dkey(now), to = dkey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7)) // next 7 days only, like the band site
   const empty = (html) => { const li = el('li', 'show-empty'); li.innerHTML = html; list.replaceChildren(li) }
+  const shows = rows
+    .filter((s) => CONFIG.showScopes.includes(s.scope || 'band') && s.date && s.date >= today && s.date <= to)
+    .filter((s) => (s.start ? when(s) > new Date(now - 3 * 3600e3) : true))
+    .sort((a, b) => when(a) - when(b))
+    .slice(0, 8)
+  if (!shows.length) { empty('No dates posted right now. <a href="#contact">Ask me about yours.</a>'); if (pill) pill.hidden = true; return }
+  list.replaceChildren(...shows.map((s) => {
+    const href = safeLink(s.link)
+    const li = el('li')
+    const row = el(href ? 'a' : 'div', 'show-row' + (s.date === today ? ' today' : ''))
+    if (href) { row.href = href; row.target = '_blank'; row.rel = 'noopener' }
+    const d = parse(s.date)
+    const date = el('div', 'show-date'); date.append(el('b', '', pad(d.getDate())), el('small', '', DAYS[d.getDay()] + ' · ' + MONTHS[d.getMonth()]))
+    const main = el('div', 'show-main'); main.append(el('b', '', s.title || 'Live show'))
+    const sub = [s.with && s.with !== s.title ? 'with ' + s.with : '', [s.venue, s.city].filter(Boolean).join(', '), s.start ? s.start + (s.end ? '–' + s.end : '') : ''].filter(Boolean).join('  ·  ')
+    if (sub) main.append(el('small', '', sub))
+    const tag = el('span', 'show-tag', s.date === today ? 'Tonight' : (s.scope === 'band' && !s.with ? 'Dynamites' : KINDS[s.kind] || 'Live'))
+    row.append(date, main, tag); li.append(row); return li
+  }))
+  const next = shows[0]
+  if (next && pill) {
+    const d = parse(next.date), diff = Math.round((parse(next.date) - parse(today)) / 864e5)
+    const label = diff === 0 ? 'Tonight' : diff === 1 ? 'Tomorrow' : DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]
+    pill.replaceChildren(el('i', 'live-dot'), el('b', '', 'Next show · ' + label), el('span', '', next.title || ''))
+    pill.hidden = false
+  }
+}
+async function loadShows() {
+  // 1. Show the last list this visitor saw right away (kept for 3 days), so the section is never empty.
+  let cached = null
+  try { cached = JSON.parse(localStorage.getItem(SHOW_CACHE) || 'null') } catch {}
+  if (cached && Date.now() - cached.at < 3 * 864e5 && Array.isArray(cached.rows)) renderShows(cached.rows)
+  // 2. Use the request started in the page head (index.html), or start one now.
+  const now = new Date()
+  const req = window.__shows || fetch(`${FS}:runQuery?key=${CONFIG.firebase.apiKey}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'shows' }], where: { compositeFilter: { op: 'AND', filters: [
+      { fieldFilter: { field: { fieldPath: 'date' }, op: 'GREATER_THAN_OR_EQUAL', value: { stringValue: dkey(now) } } },
+      { fieldFilter: { field: { fieldPath: 'date' }, op: 'LESS_THAN_OR_EQUAL', value: { stringValue: dkey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7)) } } },
+    ] } }, limit: 100 } }),
+  }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
   try {
-    const r = await fetch(`${FS}:runQuery?key=${CONFIG.firebase.apiKey}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'shows' }], where: { compositeFilter: { op: 'AND', filters: [
-        { fieldFilter: { field: { fieldPath: 'date' }, op: 'GREATER_THAN_OR_EQUAL', value: { stringValue: from } } },
-        { fieldFilter: { field: { fieldPath: 'date' }, op: 'LESS_THAN_OR_EQUAL', value: { stringValue: to } } },
-      ] } }, limit: 200 } }),
-    })
-    if (!r.ok) throw new Error(r.status)
-    const rows = (await r.json()).filter((x) => x.document).map((x) => flat(x.document))
-    const shows = rows
-      .filter((s) => CONFIG.showScopes.includes(s.scope || 'band') && s.date)
-      .filter((s) => (s.start ? when(s) > new Date(now - 3 * 3600e3) : true))
-      .sort((a, b) => when(a) - when(b))
-      .slice(0, 8)
-    if (!shows.length) { empty('No dates posted right now. <a href="#contact">Ask me about yours.</a>'); return }
-    const today = dkey(now)
-    list.replaceChildren(...shows.map((s) => {
-      const href = safeLink(s.link)
-      const li = el('li')
-      const row = el(href ? 'a' : 'div', 'show-row' + (s.date === today ? ' today' : ''))
-      if (href) { row.href = href; row.target = '_blank'; row.rel = 'noopener' }
-      const d = parse(s.date)
-      const date = el('div', 'show-date'); date.append(el('b', '', pad(d.getDate())), el('small', '', DAYS[d.getDay()] + ' · ' + MONTHS[d.getMonth()]))
-      const main = el('div', 'show-main'); main.append(el('b', '', s.title || 'Live show'))
-      const sub = [s.with && s.with !== s.title ? 'with ' + s.with : '', [s.venue, s.city].filter(Boolean).join(', '), s.start ? s.start + (s.end ? '–' + s.end : '') : ''].filter(Boolean).join('  ·  ')
-      if (sub) main.append(el('small', '', sub))
-      const tag = el('span', 'show-tag', s.date === today ? 'Tonight' : (s.scope === 'band' && !s.with ? 'Dynamites' : KINDS[s.kind] || 'Live'))
-      row.append(date, main, tag); li.append(row); return li
-    }))
-    const next = shows[0]
-    if (next && pill) {
-      const d = parse(next.date), diff = Math.round((parse(next.date) - parse(today)) / 864e5)
-      const label = diff === 0 ? 'Tonight' : diff === 1 ? 'Tomorrow' : DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]
-      pill.replaceChildren(el('i', 'live-dot'), el('b', '', 'Next show · ' + label), el('span', '', next.title || ''))
-      pill.hidden = false
-    }
+    const rows = (await req).filter((x) => x.document).map((x) => flat(x.document))
+    renderShows(rows)
+    try { localStorage.setItem(SHOW_CACHE, JSON.stringify({ at: Date.now(), rows })) } catch {}
   } catch {
-    note.classList.add('off'); note.lastChild.textContent = ' Calendar offline'
-    empty('Dates are on their way. <a href="#contact">Ask me about yours.</a>')
+    if (cached) return
+    const note = $('#liveNote'); note.classList.add('off'); note.lastChild.textContent = ' Calendar offline'
+    const li = el('li', 'show-empty'); li.innerHTML = 'Dates are on their way. <a href="#contact">Ask me about yours.</a>'; $('#showList').replaceChildren(li)
   }
 }
 
@@ -229,7 +239,8 @@ async function loadVideos() {
 }
 
 const idle = window.requestIdleCallback || ((f) => setTimeout(f, 400))
-idle(() => { loadShows(); loadVideos() })
+loadShows()
+idle(loadVideos)
 
 // ---------- contact ----------
 const mail = $('#mailLink'), zalo = $('#zaloLink')
