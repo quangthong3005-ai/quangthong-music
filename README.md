@@ -16,3 +16,8 @@ Open `app.js` and edit `CONFIG` at the top: contact email and phone, social link
 ## Publish
 
 Hosted with GitHub Pages from the `main` branch (Settings → Pages → Deploy from a branch → `main` / root).
+
+## Admin
+
+`admin.html` lets the site owner edit the page texts, contacts, shows, videos and photos after signing in with Google.
+It uses the same Firebase project and security rules as the Dynamites site, so only the owner and people listed in `editors` can save.

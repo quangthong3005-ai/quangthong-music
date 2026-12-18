@@ -233,13 +233,57 @@ idle(() => { loadShows(); loadVideos() })
 
 // ---------- contact ----------
 const mail = $('#mailLink'), zalo = $('#zaloLink')
-mail.href = 'mailto:' + CONFIG.email; $('#mailText').textContent = CONFIG.email
-zalo.href = 'https://zalo.me/' + CONFIG.phone; $('#phoneText').textContent = CONFIG.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')
-if (CONFIG.socials.length) {
-  const box = $('#socials')
+function applyContact() {
+  mail.href = 'mailto:' + CONFIG.email; $('#mailText').textContent = CONFIG.email
+  zalo.href = 'https://zalo.me/' + CONFIG.phone; $('#phoneText').textContent = CONFIG.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')
+  const box = $('#socials'); box.replaceChildren()
   CONFIG.socials.forEach((s) => { const u = safeLink(s.url); if (!u) return; const a = el('a', 'btn btn-ghost btn-sm', s.label + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; box.append(a) })
   box.hidden = !box.children.length
 }
+applyContact()
+
+// ---------- texts, contacts and photos set on the admin page ----------
+const BAND_URL = 'https://quangthong3005-ai.github.io/Dynamite-band/'
+function setText(node, text, linkBand) {
+  if (!linkBand || !text.includes('Dynamites Band')) { node.textContent = text; return }
+  node.replaceChildren()
+  text.split('Dynamites Band').forEach((t, i, all) => {
+    node.append(t)
+    if (i < all.length - 1) { const a = el('a', '', 'Dynamites Band'); a.href = BAND_URL; a.target = '_blank'; a.rel = 'noopener'; node.append(a) }
+  })
+}
+async function loadContent() {
+  try {
+    const r = await fetch(`${FS}/site/qt?key=${CONFIG.firebase.apiKey}`)
+    if (!r.ok) return
+    const c = flat(await r.json())
+    $$('[data-k]').forEach((n) => { const t = String(c[n.dataset.k] || '').trim(); if (t) setText(n, t, n.dataset.k === 'about1') })
+    const em = String(c.email || '').trim()
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) CONFIG.email = em
+    const ph = String(c.phone || '').replace(/\D/g, '')
+    if (/^0\d{9}$/.test(ph)) CONFIG.phone = ph
+    if (typeof c.socials === 'string') {
+      CONFIG.socials = c.socials.split('\n').map((l) => l.split('|').map((x) => x.trim())).filter(([a, b]) => a && b).map(([label, url]) => ({ label, url }))
+    }
+    applyContact()
+  } catch { /* keep the built-in texts */ }
+}
+async function loadPhotos() {
+  try {
+    const r = await fetch(`${FS}/qtphotos?key=${CONFIG.firebase.apiKey}&pageSize=40`)
+    if (!r.ok) return
+    const docs = ((await r.json()).documents || []).map(flat).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    const gal = $('#gal')
+    docs.forEach((p) => {
+      if (!/^data:image\/(jpeg|png|webp);base64,/.test(p.src || '')) return
+      const f = el('figure', 'g rv in'); const img = el('img'); img.src = p.src; img.alt = p.caption || 'Photo of Quang Thong'; img.loading = 'lazy'
+      f.append(img); if (p.caption) f.append(el('figcaption', '', p.caption))
+      gal.append(f)
+    })
+  } catch { /* the built-in photos are enough */ }
+}
+loadContent()
+idle(loadPhotos)
 
 const form = $('#contactForm'), fnote = $('#formNote')
 const SUBJECT = 'Hi Quang Thong, about a show'

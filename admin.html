@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Quang Thong</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Quang Thong <span>Admin</span></a>
+    <div class="who">
+      <span id="who"></span>
+      <a class="btn ghost" href="./" target="_blank" rel="noopener">Xem trang ↗</a>
+      <button class="btn ghost" id="signOut" hidden>Đăng xuất</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="gate" id="gate">
+      <h1>Sửa trang<br><em>musician</em></h1>
+      <p id="gateMsg">Đăng nhập bằng tài khoản Google bạn dùng cho trang admin Dynamites.</p>
+      <button class="btn" id="signIn">Đăng nhập với Google</button>
+    </section>
+
+    <section id="app" hidden>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="texts" aria-selected="true">Nội dung</button>
+        <button role="tab" data-tab="shows">Lịch diễn</button>
+        <button role="tab" data-tab="videos">Video</button>
+        <button role="tab" data-tab="photos">Ảnh</button>
+      </nav>
+
+      <!-- Texts -->
+      <div class="panel" data-panel="texts">
+        <p class="hint">Chữ trên trang (tiếng Anh). Ô nào để trống sẽ giữ chữ mặc định. Bấm Lưu để cập nhật lên trang.</p>
+        <form id="textForm" class="grid">
+          <fieldset>
+            <legend>Đầu trang</legend>
+            <label>Dòng vai trò <input name="roles" maxlength="80"></label>
+            <label>Đoạn giới thiệu ngắn <textarea name="lead" rows="3" maxlength="300"></textarea></label>
+          </fieldset>
+          <fieldset>
+            <legend>Về tôi</legend>
+            <label>Đoạn 1 <small>(chữ "Dynamites Band" tự thành link tới web band)</small> <textarea name="about1" rows="4" maxlength="600"></textarea></label>
+            <label>Đoạn 2 <textarea name="about2" rows="4" maxlength="600"></textarea></label>
+            <label>Đoạn 3 <textarea name="about3" rows="4" maxlength="600"></textarea></label>
+          </fieldset>
+          <fieldset class="facts">
+            <legend>4 ô thông tin</legend>
+            <label>Ô 1 · tiêu đề <input name="f1l" maxlength="30"></label><label>Ô 1 · nội dung <input name="f1v" maxlength="40"></label>
+            <label>Ô 2 · tiêu đề <input name="f2l" maxlength="30"></label><label>Ô 2 · nội dung <input name="f2v" maxlength="40"></label>
+            <label>Ô 3 · tiêu đề <input name="f3l" maxlength="30"></label><label>Ô 3 · nội dung <input name="f3v" maxlength="40"></label>
+            <label>Ô 4 · tiêu đề <input name="f4l" maxlength="30"></label><label>Ô 4 · nội dung <input name="f4v" maxlength="40"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Liên hệ</legend>
+            <label>Câu mở đầu phần liên hệ <textarea name="contactLead" rows="2" maxlength="300"></textarea></label>
+            <label>Email nhận booking <input name="email" type="email" maxlength="120"></label>
+            <label>Số điện thoại (Zalo, WhatsApp) <input name="phone" inputmode="tel" maxlength="15" placeholder="0775525482"></label>
+            <label>Mạng xã hội <small>(mỗi dòng: Tên | link, ví dụ Instagram | https://instagram.com/...)</small> <textarea name="socials" rows="4" maxlength="1500"></textarea></label>
+          </fieldset>
+          <div class="bar"><button class="btn" id="textSave">Lưu nội dung</button><span class="msg" id="textMsg"></span></div>
+        </form>
+      </div>
+
+      <!-- Shows -->
+      <div class="panel" data-panel="shows" hidden>
+        <p class="hint">Lịch này dùng chung với web Dynamites. Show "Riêng tôi" chỉ hiện ở trang musician, "Cả hai" hiện ở cả hai trang. Show lặp hàng tuần thì sửa cả chuỗi ở admin Dynamites.</p>
+        <form id="showForm" class="grid two">
+          <label class="wide">Tên show * <input name="title" required maxlength="100" placeholder="Funk, Rock cover at ..."></label>
+          <label>Ngày * <input name="date" type="date" required></label>
+          <label>Bắt đầu <input name="start" type="time"></label>
+          <label>Kết thúc <input name="end" type="time"></label>
+          <label>Diễn cùng <input name="with" maxlength="80" placeholder="Tên band / nghệ sĩ"></label>
+          <label>Địa điểm <input name="venue" maxlength="120"></label>
+          <label>Thành phố <input name="city" maxlength="60"></label>
+          <label class="wide">Link (vé, sự kiện) <input name="link" type="url" maxlength="300" placeholder="https://..."></label>
+          <label class="wide">Ghi chú <input name="note" maxlength="140"></label>
+          <label>Hiện ở <select name="scope"><option value="qt">Riêng tôi</option><option value="both">Cả hai trang</option><option value="band">Chỉ Dynamites</option></select></label>
+          <label>Loại <select name="kind"><option value="solo">Solo</option><option value="collab">Collab</option><option value="session">Session</option><option value="band">Live band</option></select></label>
+          <div class="bar wide"><button class="btn" id="showSave">Thêm show</button><button type="button" class="btn ghost" id="showCancel" hidden>Huỷ sửa</button><span class="msg" id="showMsg"></span></div>
+        </form>
+        <h2 class="sub">Sắp diễn</h2>
+        <ul class="list" id="showList"><li class="empty">Đang tải…</li></ul>
+      </div>
+
+      <!-- Videos -->
+      <div class="panel" data-panel="videos" hidden>
+        <p class="hint">Dán link YouTube. Video mới nhất hiện đầu tiên ở phần Watch.</p>
+        <form id="videoForm" class="grid two">
+          <label class="wide">Link YouTube * <input name="url" required placeholder="https://youtu.be/..."></label>
+          <label class="wide">Tiêu đề <input name="title" maxlength="100"></label>
+          <div class="bar wide"><button class="btn" id="videoSave">Thêm video</button><span class="msg" id="videoMsg"></span></div>
+        </form>
+        <ul class="cards" id="videoList"></ul>
+      </div>
+
+      <!-- Photos -->
+      <div class="panel" data-panel="photos" hidden>
+        <p class="hint">Ảnh tải lên được thu nhỏ tự động và thêm vào cuối phần Gallery, sau 4 ảnh có sẵn.</p>
+        <form id="photoForm" class="grid two">
+          <label class="wide">Chọn ảnh * <input name="files" type="file" accept="image/*" multiple required></label>
+          <label class="wide">Chú thích <small>(tối đa 80 ký tự)</small> <input name="caption" maxlength="80"></label>
+          <div class="bar wide"><button class="btn" id="photoSave">Tải ảnh lên</button><span class="msg" id="photoMsg"></span></div>
+        </form>
+        <ul class="cards" id="photoList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js?v=1"></script>
+</body>
+</html>

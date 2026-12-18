@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/portrait.jpg">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -39,9 +39,9 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="hero-meta rv"><span>Keyboardist / Singer / Live performer</span></p>
+      <p class="hero-meta rv"><span data-k="roles">Keyboardist / Singer / Live performer</span></p>
       <div class="hero-copy">
-        <p class="lead rv">I play keys and sing. Five years on stage, and I live for the moment a whole room starts moving with the band.</p>
+        <p class="lead rv" data-k="lead">I play keys and sing. Five years on stage, and I live for the moment a whole room starts moving with the band.</p>
         <div class="hero-cta rv">
           <a class="btn" href="#contact">Book me</a>
           <a class="btn btn-ghost" href="#watch"><span class="play" aria-hidden="true"></span> Watch me play</a>
@@ -82,16 +82,16 @@
       <div class="about-grid">
         <h2 id="about-title" class="big rv">Music is better <em>played together.</em></h2>
         <div class="about-text">
-          <p class="rv">I'm Quang Thong, a keyboardist and singer based in Vietnam. I play keys with <a href="https://quangthong3005-ai.github.io/Dynamite-band/" target="_blank" rel="noopener">Dynamites Band</a>, and I lead the music for an event company, so most of my nights are spent on a stage somewhere.</p>
-          <p class="rv">Behind the keys I'm also an audio engineer. I care about the small things that make a song feel right live: the sound of every patch, the space between parts, and a band that breathes together.</p>
-          <p class="rv">I also play with other bands and artists. Tell me about your show, recording or project and we'll find the sound that fits it.</p>
+          <p class="rv" data-k="about1">I'm Quang Thong, a keyboardist and singer based in Vietnam. I play keys with <a href="https://quangthong3005-ai.github.io/Dynamite-band/" target="_blank" rel="noopener">Dynamites Band</a>, and I lead the music for an event company, so most of my nights are spent on a stage somewhere.</p>
+          <p class="rv" data-k="about2">Behind the keys I'm also an audio engineer. I care about the small things that make a song feel right live: the sound of every patch, the space between parts, and a band that breathes together.</p>
+          <p class="rv" data-k="about3">I also play with other bands and artists. Tell me about your show, recording or project and we'll find the sound that fits it.</p>
         </div>
       </div>
       <dl class="facts">
-        <div class="fact rv"><dt>Instrument</dt><dd>Keys <em>&amp;</em> vocals</dd></div>
-        <div class="fact rv"><dt>Band</dt><dd>Dynamites</dd></div>
-        <div class="fact rv"><dt>On stage</dt><dd><span class="num" data-count="5">5</span> years</dd></div>
-        <div class="fact rv"><dt>Behind the desk</dt><dd>Audio engineer</dd></div>
+        <div class="fact rv"><dt data-k="f1l">Instrument</dt><dd data-k="f1v">Keys <em>&amp;</em> vocals</dd></div>
+        <div class="fact rv"><dt data-k="f2l">Band</dt><dd data-k="f2v">Dynamites</dd></div>
+        <div class="fact rv"><dt data-k="f3l">On stage</dt><dd data-k="f3v">5 years</dd></div>
+        <div class="fact rv"><dt data-k="f4l">Behind the desk</dt><dd data-k="f4v">Audio engineer</dd></div>
       </dl>
     </section>
 
@@ -132,7 +132,7 @@
         <p class="kicker rv">Gallery</p>
         <h2 id="gallery-title" class="big rv">On stage<br><em>&amp; off.</em></h2>
       </div>
-      <div class="gal">
+      <div class="gal" id="gal">
         <figure class="g g-wide rv"><img src="assets/stage.jpg" alt="A night show: the stage light shining over a crowd holding up phone lights" loading="lazy" width="2048" height="1365"><figcaption>Live on stage</figcaption></figure>
         <figure class="g g-tall rv"><img src="assets/portrait.jpg" alt="Portrait of Quang Thong with his keyboard" loading="lazy" width="960" height="960"><figcaption>Portrait</figcaption></figure>
         <figure class="g rv"><img src="assets/performance-poster.jpg" alt="Quang Thong singing in a recording studio" loading="lazy" width="1280" height="720"><figcaption>In the studio</figcaption></figure>
@@ -144,7 +144,7 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <p class="kicker rv">Contact</p>
       <h2 id="contact-title" class="huge rv">Let's make<br><em>music.</em></h2>
-      <p class="contact-lead rv">Shows, weddings, events, sessions or a collaboration: send me a message and I'll get back to you.</p>
+      <p class="contact-lead rv" data-k="contactLead">Shows, weddings, events, sessions or a collaboration: send me a message and I'll get back to you.</p>
       <div class="contact-grid">
         <form class="form rv" id="contactForm" novalidate>
           <label><span>Your name</span><input name="name" autocomplete="name" required maxlength="80"></label>
@@ -178,6 +178,6 @@
   </footer>
 
   <div class="grain" aria-hidden="true"></div>
-  <script src="app.js?v=9" type="module"></script>
+  <script src="app.js?v=11" type="module"></script>
 </body>
 </html>
